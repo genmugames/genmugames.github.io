@@ -1,0 +1,387 @@
+/* ==========================================================================
+   GENMU GAMES Official Website Script
+   --------------------------------------------------------------------------
+   【今後の更新方法】
+   1. Steam / Discord / itch.io / PressKit のURLが決まったら、
+      下の SITE_CONFIG の "" の中にURLを入れるだけで自動でボタンが有効化されます。
+   2. 第2作・第3作を追加する時は、WORKS 配列にオブジェクトを1つ足すだけです。
+   ========================================================================== */
+
+const SITE_CONFIG = {
+  email: "genmugames.official@gmail.com",
+  links: {
+    x: "https://x.com/Genmu_Games",
+    youtube: "https://www.youtube.com/@Genmu_Games",
+    // ▼ 開設が完了したらここにURLを入力してください（空欄 "" の間は自動で「準備中」表示になります）
+    steam: "",
+    itch: "",
+    discord: "",
+    presskit: ""
+  }
+};
+
+// 作品一覧データ（第2作以降もここに追加するだけで一覧に反映されます）
+const WORKS = [
+  {
+    id: "pale-vow",
+    image: "assets/palevow-kv.jpg",
+    status: {
+      ja: "開発中 / 1st Title",
+      en: "In Development / 1st Title",
+      ko: "개발 중 / 1st Title"
+    },
+    title: {
+      ja: "蒼白の誓約 〜ただ一つの願い〜",
+      en: "Pale Vow: The One Wish",
+      ko: "창백한 서약 ~단 하나의 소원~"
+    },
+    desc: {
+      ja: "オート攻撃×回避アクション、スキル＆サポートルーン編成、パッシブ星座盤で挑むダークファンタジー・アクションローグライク × ハクスラ。",
+      en: "A dark fantasy action roguelike & hack-and-slash featuring auto-attack with dodge action, skill & support rune builds, and a passive constellation board.",
+      ko: "오토 공격×회피 액션, 스킬 및 서포트 룬 편성, 패시브 별자리판으로 도전하는 다크 판타지 액션 로그라이크 × 핵 앤 슬래시."
+    },
+    link: "#featured"
+  },
+  {
+    id: "next-project",
+    image: "",
+    status: {
+      ja: "企画構想中 / Future Title",
+      en: "Concept / Future Title",
+      ko: "기획 구상 중 / Future Title"
+    },
+    title: {
+      ja: "Next Project（Coming Soon）",
+      en: "Next Project (Coming Soon)",
+      ko: "Next Project (Coming Soon)"
+    },
+    desc: {
+      ja: "GENMU GAMES の新たな挑戦も今後こちらで順次公開予定です。最新情報は公式X・YouTubeにてお届けします。",
+      en: "Future titles from GENMU GAMES will be announced here. Follow our official X and YouTube for updates.",
+      ko: "GENMU GAMES의 새로운 작품도 추후 이곳에서 순차적으로 공개할 예정입니다. 최신 소식은 공식 X 및 YouTube에서 확인하세요."
+    },
+    link: ""
+  }
+];
+
+// 3言語翻訳辞書（JP / EN / KR）
+const I18N = {
+  ja: {
+    page_title: "GENMU GAMES（幻夢ゲームズ）| Official Website",
+    nav_featured: "最新作",
+    nav_works: "作品一覧",
+    nav_policy: "方針・ガイドライン",
+    nav_contact: "リンク・連絡先",
+    hero_eyebrow: "INDIE GAME STUDIO",
+    hero_sub: "幻夢ゲームズ",
+    hero_tagline: "幻想と手応えが交差する、記憶に残るインディーゲームを。",
+    hero_cta_latest: "最新作を見る",
+    featured_heading: "最新開発中タイトル",
+    pv_status: "開発中 / プレイテスト準備中",
+    pv_label: "1ST TITLE",
+    pv_title: "蒼白の誓約 〜ただ一つの願い〜",
+    pv_subtitle: "Pale Vow: The One Wish",
+    spec_genre_label: "ジャンル",
+    pv_genre: "ダークファンタジー・アクションローグライク × ハクスラ",
+    spec_platform_label: "プラットフォーム",
+    pv_platform: "PC（Windows / Steam予定）",
+    spec_lang_label: "対応言語",
+    pv_languages: "日本語 / English / 한국어（リアルタイム切替対応）",
+    spec_release_label: "リリース予定",
+    pv_release: "未定（プレイテスト・体験版を順次展開予定）",
+    pv_desc: "滅びの大聖堂と深淵の迷宮を舞台に、たった一つの願いを胸に挑むクォータービュー・アクションローグライク。爽快なオート攻撃と緊張感のある回避アクション、スキルとサポートルーンの組み合わせ、パッシブ星座盤や装備ハクスラで自分だけのビルドを構築し、強大なボスへと立ち向かいます。",
+    pv_feat_1: "直感的なオート攻撃 × 見切り回避アクション",
+    pv_feat_2: "スキル＆サポートルーン編成による多彩なビルド構築",
+    pv_feat_3: "パッシブ星座盤と厳選が楽しいハクスラ装備システム",
+    pv_feat_4: "ダークゴシックな世界観と全10曲の専用オリジナルBGM",
+    works_heading: "作品一覧",
+    works_lead: "GENMU GAMES が制作・展開するタイトルの一覧です。",
+    policy_heading: "制作方針・ガイドライン",
+    about_title: "GENMU GAMES について",
+    about_body: "GENMU GAMES（幻夢ゲームズ）は、ダークファンタジーや幻想世界を軸に、奥深いゲームシステムと心に残る演出を追求するインディーゲーム制作ブランドです。商用リリースを前提とした品質基準と権利クリアランスを徹底し、日本語・英語・韓国語をはじめ世界のプレイヤーへ作品を届けます。",
+    ai_title: "AI技術の利用開示について",
+    ai_body: "当ブランドでは、企画設計・開発補助および一部アセット制作工程においてAIツールを補助的に活用する場合があります。すべての最終成果物は人間によるディレクション・編集・品質確認・権利配慮を経て制作しており、各作品におけるAI利用の範囲と詳細は、Steamストアページおよびゲーム内クレジット画面にて誠実に明記します。",
+    stream_title: "動画配信・実況ガイドライン",
+    stream_body: "GENMU GAMES の作品は、個人・法人を問わずプレイ動画・生配信・レビュー・攻略記事の投稿を歓迎しています（各プラットフォームの収益化機能の利用も可能です）。物語の核心に関わる場面では「ネタバレあり」等のご配慮をいただけますと幸いです。作品名やストアURLを概要欄へ記載いただけると大変励みになります。",
+    contact_heading: "公式リンク・お問い合わせ",
+    contact_lead: "開発進捗やテスト募集のお知らせは公式SNSで発信しています。取材・ビジネスのお問い合わせはメールよりご連絡ください。",
+    contact_email_label: "お問い合わせメールアドレス",
+    copy_btn: "コピー",
+    copy_done: "メールアドレスをコピーしました。",
+    back_to_top: "トップへ戻る ↑",
+    btn_steam_open: "Steamストアページへ",
+    btn_steam_soon: "Steam（準備中）",
+    btn_itch_open: "itch.io プレイテスト版",
+    btn_itch_soon: "itch.io テスト版（準備中）",
+    btn_discord_open: "公式Discordへ参加",
+    btn_discord_soon: "公式Discord（準備中）",
+    link_coming: "公開準備中",
+    link_presskit_open: "プレスキット（素材一式）"
+  },
+  en: {
+    page_title: "GENMU GAMES | Official Indie Game Studio Website",
+    nav_featured: "Latest",
+    nav_works: "Works",
+    nav_policy: "Policy",
+    nav_contact: "Contact",
+    hero_eyebrow: "INDIE GAME STUDIO",
+    hero_sub: "GENMU GAMES",
+    hero_tagline: "Crafting memorable indie games where atmospheric fantasy meets crisp gameplay.",
+    hero_cta_latest: "Explore Latest Title",
+    featured_heading: "Featured Title",
+    pv_status: "In Development / Playtest Coming Soon",
+    pv_label: "1ST TITLE",
+    pv_title: "Pale Vow: The One Wish",
+    pv_subtitle: "蒼白の誓約 〜ただ一つの願い〜",
+    spec_genre_label: "Genre",
+    pv_genre: "Dark Fantasy Action Roguelike × Hack & Slash",
+    spec_platform_label: "Platform",
+    pv_platform: "PC (Windows / Steam Planned)",
+    spec_lang_label: "Languages",
+    pv_languages: "English / Japanese / Korean (Real-time switching)",
+    spec_release_label: "Release",
+    pv_release: "TBA (Playtest & Demo coming sequentially)",
+    pv_desc: "A top-down dark fantasy action roguelike set across a fallen cathedral and abyssal labyrinths. Combine fluid auto-attacks and precision dodges with skill & support runes, a passive constellation board, and deep hack-and-slash loot to forge your own build and overcome towering bosses.",
+    pv_feat_1: "Responsive auto-attack combat paired with precision dodge action",
+    pv_feat_2: "Deep buildcraft through Skill & Support Rune combinations",
+    pv_feat_3: "Passive Constellation Board & rewarding hack-and-slash loot",
+    pv_feat_4: "Dark gothic atmosphere with 10 original soundtrack pieces",
+    works_heading: "Works",
+    works_lead: "Titles developed and published by GENMU GAMES.",
+    policy_heading: "Studio Policy & Guidelines",
+    about_title: "About GENMU GAMES",
+    about_body: "GENMU GAMES is an independent game studio dedicated to dark fantasy and evocative worlds paired with rewarding mechanics. Built with commercial-grade quality and clear asset licensing, our titles are crafted for players worldwide in Japanese, English, and Korean.",
+    ai_title: "AI Usage Disclosure",
+    ai_body: "We may utilize AI-assisted tools during development support and select asset workflows. Every final element is directed, edited, reviewed, and curated by human creators with full attention to commercial rights. Exact AI usage details for each title are transparently disclosed on its Steam store page and in-game credits.",
+    stream_title: "Streaming & Content Guidelines",
+    stream_body: "We warmly welcome gameplay videos, livestreams, reviews, and guides by both individuals and organizations—including platform monetization features. For major story spoilers, we appreciate a spoiler warning. Including the game title or store link in your description helps us greatly.",
+    contact_heading: "Official Links & Contact",
+    contact_lead: "Follow our official channels for development logs and playtest updates. For press or business inquiries, please reach out via email.",
+    contact_email_label: "Contact Email",
+    copy_btn: "Copy",
+    copy_done: "Email address copied to clipboard.",
+    back_to_top: "Back to Top ↑",
+    btn_steam_open: "Visit Steam Store",
+    btn_steam_soon: "Steam (Coming Soon)",
+    btn_itch_open: "Playtest on itch.io",
+    btn_itch_soon: "itch.io Playtest (Coming Soon)",
+    btn_discord_open: "Join Official Discord",
+    btn_discord_soon: "Official Discord (Coming Soon)",
+    link_coming: "Coming Soon",
+    link_presskit_open: "Press Kit Assets"
+  },
+  ko: {
+    page_title: "GENMU GAMES | 공식 웹사이트",
+    nav_featured: "최신작",
+    nav_works: "작품 목록",
+    nav_policy: "방침·가이드라인",
+    nav_contact: "링크·문의",
+    hero_eyebrow: "INDIE GAME STUDIO",
+    hero_sub: "겐무 게임즈",
+    hero_tagline: "환상적인 세계관과 묵직한 손맛이 교차하는, 기억에 남는 인디 게임을.",
+    hero_cta_latest: "최신작 보기",
+    featured_heading: "최신 개발 중 타이틀",
+    pv_status: "개발 중 / 플레이테스트 준비 중",
+    pv_label: "1ST TITLE",
+    pv_title: "창백한 서약 ~단 하나의 소원~",
+    pv_subtitle: "Pale Vow: The One Wish",
+    spec_genre_label: "장르",
+    pv_genre: "다크 판타지 액션 로그라이크 × 핵 앤 슬래시",
+    spec_platform_label: "플랫폼",
+    pv_platform: "PC (Windows / Steam 예정)",
+    spec_lang_label: "지원 언어",
+    pv_languages: "한국어 / 日本語 / English (실시간 전환 지원)",
+    spec_release_label: "출시 예정",
+    pv_release: "미정 (플레이테스트 및 데모 순차 공개 예정)",
+    pv_desc: "무너진 대성당과 심연의 미궁을 무대로 단 하나의 소원을 품고 도전하는 쿼터뷰 액션 로그라이크. 쾌적한 오토 공격과 긴장감 넘치는 회피 액션, 스킬 및 서포트 룬 조합, 패시브 별자리판과 장비 파밍으로 나만의 빌드를 완성하고 거대한 보스에 맞서 싸우세요.",
+    pv_feat_1: "직관적인 오토 공격 × 정교한 회피 액션",
+    pv_feat_2: "스킬 & 서포트 룬 편성을 통한 다채로운 빌드 구축",
+    pv_feat_3: "패시브 별자리판과 파밍의 재미를 살린 핵 앤 슬래시 장비",
+    pv_feat_4: "다크 고딕 세계관과 총 10곡의 전용 오리지널 BGM",
+    works_heading: "작품 목록",
+    works_lead: "GENMU GAMES에서 제작 및 전개하는 타이틀 목록입니다.",
+    policy_heading: "제작 방침 · 가이드라인",
+    about_title: "GENMU GAMES 소개",
+    about_body: "GENMU GAMES는 다크 판타지와 환상적인 세계관을 중심으로 깊이 있는 게임 시스템과 여운이 남는 연출을 추구하는 인디 게임 스튜디오입니다. 상용 출시에 걸맞은 품질과 명확한 라이선스 관리를 바탕으로 한국어·일본어·영어 등 전 세계 플레이어에게 작품을 선보입니다.",
+    ai_title: "AI 기술 활용 공개 안내",
+    ai_body: "당사는 개발 보조 및 일부 에셋 제작 공정에서 AI 도구를 보조적으로 활용할 수 있습니다. 모든 최종 결과물은 제작자의 디렉팅·편집·품질 검수 및 권리 검토를 거쳐 완성되며, 각 작품의 AI 활용 범위와 상세 내용은 Steam 스토어 페이지와 게임 내 크레딧 화면에 투명하게 공개합니다.",
+    stream_title: "영상 방송 · 스트리밍 가이드라인",
+    stream_body: "GENMU GAMES의 작품은 개인·법인 관계없이 플레이 영상, 생방송, 리뷰 및 공략 콘텐츠 제작을 환영합니다(플랫폼 수익 창출 기능 포함). 주요 스토리 스포일러 구간에는 간단한 주의 표시를 부탁드리며, 영상 설명란에 작품명이나 스토어 링크를 기재해 주시면 큰 힘이 됩니다.",
+    contact_heading: "공식 링크 · 문의",
+    contact_lead: "개발 소식 및 테스트 모집은 공식 SNS를 통해 안내해 드립니다. 취재 및 비즈니스 문의는 이메일로 연락해 주세요.",
+    contact_email_label: "문의 이메일 주소",
+    copy_btn: "복사",
+    copy_done: "이메일 주소가 복사되었습니다.",
+    back_to_top: "맨 위로 ↑",
+    btn_steam_open: "Steam 스토어 바로가기",
+    btn_steam_soon: "Steam (준비 중)",
+    btn_itch_open: "itch.io 플레이테스트",
+    btn_itch_soon: "itch.io 테스트판 (준비 중)",
+    btn_discord_open: "공식 Discord 참여",
+    btn_discord_soon: "공식 Discord (준비 중)",
+    link_coming: "공개 준비 중",
+    link_presskit_open: "프레스킷 자료실"
+  }
+};
+
+let currentLang = "ja";
+
+// 初期言語の決定（URLパラメータ ?lang=en/ko/ja > localStorage > 日本語）
+function detectInitialLang() {
+  const params = new URLSearchParams(window.location.search);
+  const queryLang = params.get("lang");
+  if (queryLang && I18N[queryLang]) return queryLang;
+
+  try {
+    const saved = localStorage.getItem("genmu_lang");
+    if (saved && I18N[saved]) return saved;
+  } catch (_) {}
+
+  return "ja";
+}
+
+function renderFeaturedButtons(lang) {
+  const t = I18N[lang];
+  const container = document.getElementById("featured-cta-group");
+  if (!container) return;
+
+  const items = [
+    {
+      url: SITE_CONFIG.links.steam,
+      labelOpen: t.btn_steam_open,
+      labelSoon: t.btn_steam_soon,
+      primary: true
+    },
+    {
+      url: SITE_CONFIG.links.itch,
+      labelOpen: t.btn_itch_open,
+      labelSoon: t.btn_itch_soon,
+      primary: false
+    },
+    {
+      url: SITE_CONFIG.links.discord,
+      labelOpen: t.btn_discord_open,
+      labelSoon: t.btn_discord_soon,
+      primary: false
+    }
+  ];
+
+  container.innerHTML = items.map(item => {
+    if (item.url) {
+      const cls = item.primary ? "btn btn-primary" : "btn btn-outline";
+      return `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="${cls}">${item.labelOpen}</a>`;
+    }
+    return `<span class="btn btn-disabled" aria-disabled="true">${item.labelSoon}</span>`;
+  }).join("");
+}
+
+function renderWorks(lang) {
+  const grid = document.getElementById("works-grid");
+  if (!grid) return;
+
+  grid.innerHTML = WORKS.map(work => {
+    const thumbHtml = work.image
+      ? `<img src="${work.image}" alt="${work.title[lang]}" class="work-thumb" loading="lazy">`
+      : `<div class="work-thumb-placeholder"><img src="assets/logo.png" alt=""><span>COMING SOON</span></div>`;
+
+    const tagOpen = work.link ? `<a href="${work.link}" class="work-card">` : `<div class="work-card">`;
+    const tagClose = work.link ? `</a>` : `</div>`;
+
+    return `
+      ${tagOpen}
+        <div class="work-thumb-wrap">${thumbHtml}</div>
+        <div class="work-card-body">
+          <p class="work-card-meta">${work.status[lang]}</p>
+          <h3 class="work-card-title">${work.title[lang]}</h3>
+          <p class="work-card-desc">${work.desc[lang]}</p>
+        </div>
+      ${tagClose}
+    `;
+  }).join("");
+}
+
+function renderOfficialLinks(lang) {
+  const t = I18N[lang];
+  const grid = document.getElementById("official-links-grid");
+  if (!grid) return;
+
+  const linkItems = [
+    { name: "Official X", url: SITE_CONFIG.links.x, handle: "@Genmu_Games" },
+    { name: "YouTube", url: SITE_CONFIG.links.youtube, handle: "@Genmu_Games" },
+    { name: "Steam", url: SITE_CONFIG.links.steam, handle: SITE_CONFIG.links.steam ? t.btn_steam_open : t.link_coming },
+    { name: "Discord", url: SITE_CONFIG.links.discord, handle: SITE_CONFIG.links.discord ? t.btn_discord_open : t.link_coming },
+    { name: "itch.io", url: SITE_CONFIG.links.itch, handle: SITE_CONFIG.links.itch ? t.btn_itch_open : t.link_coming },
+    { name: "Press Kit", url: SITE_CONFIG.links.presskit, handle: SITE_CONFIG.links.presskit ? t.link_presskit_open : t.link_coming }
+  ];
+
+  grid.innerHTML = linkItems.map(item => {
+    if (item.url) {
+      return `
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="official-link-card">
+          <span class="link-platform">${item.name}</span>
+          <span class="link-handle">${item.handle}</span>
+        </a>
+      `;
+    }
+    return `
+      <div class="official-link-card is-coming" aria-disabled="true">
+        <span class="link-platform">${item.name}</span>
+        <span class="link-handle">${item.handle}</span>
+      </div>
+    `;
+  }).join("");
+}
+
+function applyLanguage(lang) {
+  if (!I18N[lang]) return;
+  currentLang = lang;
+  const dict = I18N[lang];
+
+  document.documentElement.lang = lang;
+  document.title = dict.page_title;
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key] !== undefined) {
+      el.textContent = dict[key];
+    }
+  });
+
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.lang === lang);
+  });
+
+  renderFeaturedButtons(lang);
+  renderWorks(lang);
+  renderOfficialLinks(lang);
+
+  try {
+    localStorage.setItem("genmu_lang", lang);
+  } catch (_) {}
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  // 言語切替ボタン
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      applyLanguage(btn.dataset.lang);
+    });
+  });
+
+  // メールアドレスコピー機能
+  const copyBtn = document.getElementById("copy-email-btn");
+  const feedback = document.getElementById("copy-feedback");
+  if (copyBtn && feedback) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(SITE_CONFIG.email);
+        feedback.textContent = I18N[currentLang].copy_done;
+        setTimeout(() => { feedback.textContent = ""; }, 3000);
+      } catch (_) {
+        feedback.textContent = SITE_CONFIG.email;
+      }
+    });
+  }
+
+  applyLanguage(detectInitialLang());
+});
