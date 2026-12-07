@@ -41,6 +41,7 @@
 
       <nav class="main-nav" aria-label="Primary Navigation">
         <a href="#featured" data-i18n="nav_featured">最新作</a>
+        <a href="#media" data-i18n="nav_media">動画・BGM</a>
         <a href="#works" data-i18n="nav_works">作品一覧</a>
         <a href="#policy" data-i18n="nav_policy">方針・ガイドライン</a>
         <a href="#contact" data-i18n="nav_contact">リンク・連絡先</a>
@@ -143,6 +144,58 @@
             </div>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- 実機トレーラー ＆ BGM試聴（main.js の MEDIA_CONFIG / BGM_TRACKS から拡張可能） -->
+    <section id="media" class="section section-media">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">TRAILER &amp; SOUNDTRACK</p>
+          <h2 class="section-title" data-i18n="media_heading">実機トレーラー ＆ BGM試聴</h2>
+          <p class="section-lead" data-i18n="media_lead">
+            『蒼白の誓約 〜ただ一つの願い〜』の実機ゲームプレイ映像とオリジナルサウンドトラック試聴動画をご覧いただけます。
+          </p>
+        </div>
+
+        <div class="trailer-card">
+          <div class="trailer-embed-wrap">
+            <iframe
+              id="official-trailer-iframe"
+              class="trailer-iframe"
+              src="https://www.youtube-nocookie.com/embed/ID5QkrTexvc?rel=0"
+              title="Pale Vow: The One Wish - Official Gameplay Trailer"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="trailer-info">
+            <p class="trailer-badge" data-i18n="trailer_badge">OFFICIAL GAMEPLAY TRAILER</p>
+            <h3 class="trailer-title" data-i18n="trailer_title">実機ゲームプレイ初公開トレーラー（1分05秒）</h3>
+            <p class="trailer-desc" data-i18n="trailer_desc">
+              専用＆共通 全56種スキル × 32種サポートルーン × 24星座盤によるビルド構築と、激昂ボス戦＆ジャスト回避「見切り」をすべて実機映像で収録しています。
+            </p>
+            <div class="trailer-actions">
+              <a id="trailer-yt-btn" href="https://youtu.be/ID5QkrTexvc" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="trailer_btn_yt">YouTubeで見る</a>
+              <a id="trailer-shorts-btn" href="https://youtube.com/shorts/BZg4X0ZV17A" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-i18n="trailer_btn_shorts">縦動画 (Shorts)</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="ost-block">
+          <div class="ost-header">
+            <div>
+              <p class="ost-kicker">ORIGINAL SOUNDTRACK PREVIEW</p>
+              <h3 class="ost-title" data-i18n="ost_heading">オリジナルBGM 試聴動画</h3>
+            </div>
+            <a href="https://www.youtube.com/@Genmu_Games" target="_blank" rel="noopener noreferrer" class="ost-all-link" data-i18n="ost_more_link">YouTubeチャンネルで全曲を見る →</a>
+          </div>
+          <div id="bgm-grid" class="bgm-grid">
+            <!-- main.js の BGM_TRACKS から自動描画されます -->
+          </div>
+        </div>
       </div>
     </section>
 

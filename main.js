@@ -4,7 +4,8 @@
    【今後の更新方法】
    1. Steam / Discord / itch.io / PressKit のURLが決まったら、
       下の SITE_CONFIG の "" の中にURLを入れるだけで自動でボタンが有効化されます。
-   2. 第2作・第3作を追加する時は、WORKS 配列にオブジェクトを1つ足すだけです。
+   2. BGM試聴動画を追加する時は、BGM_TRACKS 配列にオブジェクトを1つ足すだけです。
+   3. 第2作・第3作を追加する時は、WORKS 配列にオブジェクトを1つ足すだけです。
    ========================================================================== */
 
 const SITE_CONFIG = {
@@ -12,6 +13,7 @@ const SITE_CONFIG = {
   links: {
     x: "https://x.com/Genmu_Games",
     youtube: "https://www.youtube.com/@Genmu_Games",
+    trailer: "#media",
     // ▼ 開設が完了したらここにURLを入力してください（空欄 "" の間は自動で「準備中」表示になります）
     steam: "",
     itch: "",
@@ -19,6 +21,38 @@ const SITE_CONFIG = {
     presskit: ""
   }
 };
+
+// 公開済みBGM試聴動画リスト（Track #03以降もここに追加するだけで自動反映されます）
+const BGM_TRACKS = [
+  {
+    num: "TRACK #01",
+    title: {
+      ja: "黄昏の尖塔の下で",
+      en: "Beneath a Twilight Spire",
+      ko: "황혼의 첨탑 아래에서 (Beneath a Twilight Spire)"
+    },
+    scene: {
+      ja: "タイトル画面 BGM",
+      en: "Title Screen Theme",
+      ko: "타이틀 화면 BGM"
+    },
+    url: "https://youtu.be/WBESrcsmMTo"
+  },
+  {
+    num: "TRACK #02",
+    title: {
+      ja: "蒼白の誓約 〜序章〜",
+      en: "The Pale Vow",
+      ko: "창백한 서약 ~서장~ (The Pale Vow)"
+    },
+    scene: {
+      ja: "オープニング（プロローグ）BGM",
+      en: "Opening / Prologue Theme",
+      ko: "오프닝 (프롤로그) BGM"
+    },
+    url: "https://youtu.be/qhQiaz6Lz6Q"
+  }
+];
 
 // 作品一覧データ（第2作以降もここに追加するだけで一覧に反映されます）
 const WORKS = [
@@ -69,6 +103,7 @@ const I18N = {
   ja: {
     page_title: "GENMU GAMES（幻夢ゲームズ）| Official Website",
     nav_featured: "最新作",
+    nav_media: "動画・BGM",
     nav_works: "作品一覧",
     nav_policy: "方針・ガイドライン",
     nav_contact: "リンク・連絡先",
@@ -94,6 +129,17 @@ const I18N = {
     pv_feat_2: "スキル＆サポートルーン編成による多彩なビルド構築",
     pv_feat_3: "パッシブ星座盤と厳選が楽しいハクスラ装備システム",
     pv_feat_4: "ダークゴシックな世界観と全10曲の専用オリジナルBGM",
+    media_heading: "実機トレーラー ＆ BGM試聴",
+    media_lead: "『蒼白の誓約 〜ただ一つの願い〜』の実機ゲームプレイ映像とオリジナルサウンドトラック試聴動画をご覧いただけます。",
+    trailer_badge: "OFFICIAL GAMEPLAY TRAILER",
+    trailer_title: "実機ゲームプレイ初公開トレーラー（1分05秒）",
+    trailer_desc: "専用＆共通 全56種スキル × 32種サポートルーン × 24星座盤によるビルド構築と、激昂ボス戦＆ジャスト回避「見切り」をすべて実機映像で収録しています。",
+    trailer_btn_yt: "YouTubeで見る",
+    trailer_btn_shorts: "縦動画 (Shorts)",
+    ost_heading: "オリジナルBGM 試聴動画",
+    ost_more_link: "YouTubeチャンネルで全曲を見る →",
+    bgm_listen: "▶ 試聴",
+    btn_trailer_open: "▶ 実機トレーラーを見る",
     works_heading: "作品一覧",
     works_lead: "GENMU GAMES が制作・展開するタイトルの一覧です。",
     policy_heading: "制作方針・ガイドライン",
@@ -121,6 +167,7 @@ const I18N = {
   en: {
     page_title: "GENMU GAMES | Official Indie Game Studio Website",
     nav_featured: "Latest",
+    nav_media: "Media",
     nav_works: "Works",
     nav_policy: "Policy",
     nav_contact: "Contact",
@@ -146,6 +193,17 @@ const I18N = {
     pv_feat_2: "Deep buildcraft through Skill & Support Rune combinations",
     pv_feat_3: "Passive Constellation Board & rewarding hack-and-slash loot",
     pv_feat_4: "Dark gothic atmosphere with 10 original soundtrack pieces",
+    media_heading: "Gameplay Trailer & Soundtrack",
+    media_lead: "Watch the first official gameplay trailer and listen to original soundtrack previews from Pale Vow: The One Wish.",
+    trailer_badge: "OFFICIAL GAMEPLAY TRAILER",
+    trailer_title: "First Official Gameplay Trailer (1:05)",
+    trailer_desc: "100% live gameplay footage showcasing 56 class & shared skills × 32 support runes, the 24-constellation passive tree, enraged boss phases, and Just Dodge.",
+    trailer_btn_yt: "Watch on YouTube",
+    trailer_btn_shorts: "YouTube Shorts",
+    ost_heading: "Original Soundtrack Previews",
+    ost_more_link: "View all on YouTube →",
+    bgm_listen: "▶ Listen",
+    btn_trailer_open: "▶ Watch Gameplay Trailer",
     works_heading: "Works",
     works_lead: "Titles developed and published by GENMU GAMES.",
     policy_heading: "Studio Policy & Guidelines",
@@ -173,6 +231,7 @@ const I18N = {
   ko: {
     page_title: "GENMU GAMES | 공식 웹사이트",
     nav_featured: "최신작",
+    nav_media: "영상·BGM",
     nav_works: "작품 목록",
     nav_policy: "방침·가이드라인",
     nav_contact: "링크·문의",
@@ -198,6 +257,17 @@ const I18N = {
     pv_feat_2: "스킬 & 서포트 룬 편성을 통한 다채로운 빌드 구축",
     pv_feat_3: "패시브 별자리판과 파밍의 재미를 살린 핵 앤 슬래시 장비",
     pv_feat_4: "다크 고딕 세계관과 총 10곡의 전용 오리지널 BGM",
+    media_heading: "게임플레이 트레일러 & BGM 감상",
+    media_lead: "『창백한 서약 ~단 하나의 소원~』의 실기 게임플레이 영상과 오리지널 사운드트랙 미리듣기를 감상하실 수 있습니다.",
+    trailer_badge: "OFFICIAL GAMEPLAY TRAILER",
+    trailer_title: "실기 게임플레이 첫 공개 트레일러 (1분 05초)",
+    trailer_desc: "전용·공통 총 56종 스킬 × 32종 서포트 룬 × 24 별자리판 빌드 구축과 격노 보스전, 저스트 회피 '간파'를 100% 실기 플레이 영상으로 담았습니다.",
+    trailer_btn_yt: "YouTube에서 보기",
+    trailer_btn_shorts: "세로 영상 (Shorts)",
+    ost_heading: "오리지널 BGM 미리듣기",
+    ost_more_link: "YouTube 채널에서 전체 보기 →",
+    bgm_listen: "▶ 감상",
+    btn_trailer_open: "▶ 트레일러 보기",
     works_heading: "작품 목록",
     works_lead: "GENMU GAMES에서 제작 및 전개하는 타이틀 목록입니다.",
     policy_heading: "제작 방침 · 가이드라인",
@@ -247,10 +317,17 @@ function renderFeaturedButtons(lang) {
 
   const items = [
     {
+      url: SITE_CONFIG.links.trailer,
+      labelOpen: t.btn_trailer_open,
+      labelSoon: "",
+      primary: true,
+      internal: true
+    },
+    {
       url: SITE_CONFIG.links.steam,
       labelOpen: t.btn_steam_open,
       labelSoon: t.btn_steam_soon,
-      primary: true
+      primary: false
     },
     {
       url: SITE_CONFIG.links.itch,
@@ -269,10 +346,28 @@ function renderFeaturedButtons(lang) {
   container.innerHTML = items.map(item => {
     if (item.url) {
       const cls = item.primary ? "btn btn-primary" : "btn btn-outline";
-      return `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="${cls}">${item.labelOpen}</a>`;
+      const attrs = item.internal ? "" : ' target="_blank" rel="noopener noreferrer"';
+      return `<a href="${item.url}"${attrs} class="${cls}">${item.labelOpen}</a>`;
     }
     return `<span class="btn btn-disabled" aria-disabled="true">${item.labelSoon}</span>`;
   }).join("");
+}
+
+function renderBgmTracks(lang) {
+  const t = I18N[lang];
+  const grid = document.getElementById("bgm-grid");
+  if (!grid) return;
+
+  grid.innerHTML = BGM_TRACKS.map(track => `
+    <a href="${track.url}" target="_blank" rel="noopener noreferrer" class="bgm-card">
+      <div class="bgm-meta">
+        <p class="bgm-track-num">${track.num}</p>
+        <h4 class="bgm-track-title">${track.title[lang]}</h4>
+        <p class="bgm-track-scene">${track.scene[lang]}</p>
+      </div>
+      <span class="bgm-play-pill">${t.bgm_listen}</span>
+    </a>
+  `).join("");
 }
 
 function renderWorks(lang) {
@@ -352,6 +447,7 @@ function applyLanguage(lang) {
   });
 
   renderFeaturedButtons(lang);
+  renderBgmTracks(lang);
   renderWorks(lang);
   renderOfficialLinks(lang);
 
