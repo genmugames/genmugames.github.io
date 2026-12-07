@@ -38,3 +38,4 @@ const SITE_CONFIG = {
 ## ライセンス・権利情報
 - 本サイト内のロゴ・デザイン・オリジナル文章・ゲームスクリーンショットの権利は **GENMU GAMES** に帰属します。
 - Webフォントは Google Fonts（`Cinzel` / `Noto Serif JP` / `Noto Sans JP` / `Noto Sans KR` — いずれも SIL Open Font License 1.1・商用利用可）を使用しています。
+
