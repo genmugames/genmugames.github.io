@@ -4,19 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GENMU GAMES（幻夢ゲームズ）| Official Website</title>
-  <meta name="description" content="インディーゲーム制作ブランド「GENMU GAMES（幻夢ゲームズ）」公式サイト。第1作ダークファンタジー・アクションローグライク『蒼白の誓約 〜ただ一つの願い〜』をはじめ、作品情報や開発最新情報をお届けします。">
+  <meta name="description" content="インディーゲーム制作ブランド「GENMU GAMES（幻夢ゲームズ）」公式サイト。第1作ダークファンタジー・アクションローグライク『蒼白の誓約 〜ただ一つの願い〜』無料プレイテスト版（v0.5.0）を公開中。">
 
   <!-- Open Graph / SNSシェア用カード設定 -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GENMU GAMES">
   <meta property="og:title" content="GENMU GAMES（幻夢ゲームズ）| Official Website">
-  <meta property="og:description" content="インディーゲーム制作ブランド「GENMU GAMES」公式サイト。第1作『蒼白の誓約 〜ただ一つの願い〜（Pale Vow: The One Wish）』開発中。">
+  <meta property="og:description" content="インディーゲーム制作ブランド「GENMU GAMES」公式サイト。第1作『蒼白の誓約 〜ただ一つの願い〜（Pale Vow: The One Wish）』無料プレイテスト版（v0.5.0）公開中。">
   <meta property="og:url" content="https://genmugames.github.io/">
   <meta property="og:image" content="https://genmugames.github.io/assets/ogp.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@Genmu_Games">
   <meta name="twitter:title" content="GENMU GAMES（幻夢ゲームズ）| Official Website">
-  <meta name="twitter:description" content="Indie Game Studio GENMU GAMES Official Website. Currently developing 'Pale Vow: The One Wish'.">
+  <meta name="twitter:description" content="Indie Game Studio GENMU GAMES Official Website. Free Playtest (v0.5.0) for 'Pale Vow: The One Wish' is now available on itch.io.">
   <meta name="twitter:image" content="https://genmugames.github.io/assets/ogp.jpg">
 
   <!-- ファビコン -->
@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261215">
 </head>
 <body>
   <!-- ヘッダーナビゲーション -->
@@ -74,6 +74,7 @@
         </p>
 
         <div class="hero-actions">
+          <a id="hero-playtest-link" href="https://genmugames.itch.io/pale-vow-playtest?secret=2bQYBOzXjqGxrT3NdqRsqpY" target="_blank" rel="noopener noreferrer" class="btn btn-playtest" data-i18n="hero_cta_playtest">▶ 無料プレイテスト版 (itch.io)</a>
           <a href="#featured" class="btn btn-primary" data-i18n="hero_cta_latest">最新作を見る</a>
           <a id="hero-x-link" href="https://x.com/Genmu_Games" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
             <span>X (@Genmu_Games)</span>
@@ -100,7 +101,7 @@
         <article class="featured-card">
           <div class="featured-media">
             <img src="assets/palevow-kv.jpg" alt="蒼白の誓約 〜ただ一つの願い〜 キービジュアル" class="featured-img">
-            <span class="status-badge" data-i18n="pv_status">開発中 / プレイテスト準備中</span>
+            <span class="status-badge status-live" data-i18n="pv_status">プレイテスト版（v0.5.0）無料公開中</span>
           </div>
 
           <div class="featured-body">
@@ -123,7 +124,7 @@
               </div>
               <div>
                 <dt data-i18n="spec_release_label">リリース予定</dt>
-                <dd data-i18n="pv_release">未定（プレイテスト・体験版を順次展開予定）</dd>
+                <dd data-i18n="pv_release">未定（Windows 64bit 無料プレイテスト版を itch.io で公開中）</dd>
               </div>
             </dl>
 
@@ -133,14 +134,19 @@
             </p>
 
             <ul class="feature-list">
-              <li data-i18n="pv_feat_1">直感的なオート攻撃 × 見切り回避アクション</li>
-              <li data-i18n="pv_feat_2">スキル＆サポートルーン編成による多彩なビルド構築</li>
-              <li data-i18n="pv_feat_3">パッシブ星座盤と厳選が楽しいハクスラ装備システム</li>
-              <li data-i18n="pv_feat_4">ダークゴシックな世界観と全10曲の専用オリジナルBGM</li>
+              <li data-i18n="pv_feat_1">直感的なオート攻撃 × ジャスト回避「見切り」（KB/マウス・ゲームパッド両対応）</li>
+              <li data-i18n="pv_feat_2">全4クラス × 専用＆共通 全56スキル × 32種サポートルーンによるビルド構築</li>
+              <li data-i18n="pv_feat_3">24星座パッシブ盤と厳選・霊珠クラフトが楽しいハクスラ装備システム</li>
+              <li data-i18n="pv_feat_4">高低差と5大ギミックを備えた立体ダンジョン＆全10曲の専用オリジナルBGM</li>
             </ul>
 
             <div class="featured-links" id="featured-cta-group">
               <!-- main.js の SITE_CONFIG から自動生成されます -->
+            </div>
+
+            <div class="playtest-note-box">
+              <p class="playtest-note-title" data-i18n="pt_note_title">無料プレイテスト版（v0.5.0-playtest / Windows 64bit）について</p>
+              <p class="playtest-note-body" data-i18n="pt_note_body">全4クラス・全56スキル・32種ルーン・24星座フル開放で、初級『嘆きの地下墓所（B1F〜B5F）』＋中級『腐蝕の審判殿（B1F〜B10F）』の全15階層を遊べます。※ZIPをすべて展開して起動してください（Windows警告時は「詳細情報」→「実行」）。</p>
             </div>
           </div>
         </article>
@@ -295,6 +301,6 @@
     </div>
   </footer>
 
-  <script src="main.js"></script>
+  <script src="main.js?v=20261215"></script>
 </body>
 </html>

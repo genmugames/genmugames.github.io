@@ -211,7 +211,7 @@ a {
 .hero-content {
   position: relative;
   z-index: 2;
-  max-width: 760px;
+  max-width: 880px;
 }
 
 .emblem-wrap {
@@ -320,6 +320,20 @@ a {
 .btn-primary:hover {
   background: linear-gradient(135deg, rgba(146, 198, 255, 0.38), rgba(92, 144, 212, 0.55));
   box-shadow: 0 0 28px rgba(140, 198, 255, 0.34);
+  transform: translateY(-1px);
+}
+
+.btn-playtest {
+  background: linear-gradient(135deg, rgba(40, 138, 92, 0.72), rgba(24, 92, 64, 0.85));
+  border-color: rgba(136, 245, 180, 0.75);
+  color: #f0fff6;
+  box-shadow: 0 0 24px rgba(114, 224, 157, 0.24);
+}
+
+.btn-playtest:hover {
+  background: linear-gradient(135deg, rgba(52, 168, 112, 0.85), rgba(30, 114, 78, 0.94));
+  border-color: #a8ffd0;
+  box-shadow: 0 0 30px rgba(136, 245, 180, 0.42);
   transform: translateY(-1px);
 }
 
@@ -435,6 +449,13 @@ a {
   backdrop-filter: blur(6px);
 }
 
+.status-badge.status-live {
+  background: rgba(14, 48, 32, 0.9);
+  border-color: rgba(136, 245, 180, 0.72);
+  color: #d6ffe6;
+  box-shadow: 0 0 16px rgba(114, 224, 157, 0.28);
+}
+
 .work-order {
   margin: 0 0 4px;
   font-family: var(--font-display);
@@ -517,6 +538,30 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+.playtest-note-box {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: rgba(14, 34, 28, 0.52);
+  border: 1px solid rgba(136, 245, 180, 0.28);
+  border-left: 3px solid #7ee8a8;
+  border-radius: var(--radius-sm);
+}
+
+.playtest-note-title {
+  margin: 0 0 4px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #b8ffd2;
+  letter-spacing: 0.03em;
+}
+
+.playtest-note-body {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: #cfe0d8;
 }
 
 /* ==========================================================================

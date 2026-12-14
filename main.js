@@ -16,7 +16,7 @@ const SITE_CONFIG = {
     trailer: "#media",
     // ▼ 開設が完了したらここにURLを入力してください（空欄 "" の間は自動で「準備中」表示になります）
     steam: "",
-    itch: "",
+    itch: "https://genmugames.itch.io/pale-vow-playtest?secret=2bQYBOzXjqGxrT3NdqRsqpY",
     discord: "",
     presskit: ""
   }
@@ -60,9 +60,9 @@ const WORKS = [
     id: "pale-vow",
     image: "assets/palevow-kv.jpg",
     status: {
-      ja: "開発中 / 1st Title",
-      en: "In Development / 1st Title",
-      ko: "개발 중 / 1st Title"
+      ja: "無料プレイテスト公開中 / 1st Title",
+      en: "Free Playtest Live / 1st Title",
+      ko: "무료 플레이테스트 공개 중 / 1st Title"
     },
     title: {
       ja: "蒼白の誓約 〜ただ一つの願い〜",
@@ -110,25 +110,28 @@ const I18N = {
     hero_eyebrow: "INDIE GAME STUDIO",
     hero_sub: "幻夢ゲームズ",
     hero_tagline: "幻想と手応えが交差する、記憶に残るインディーゲームを。",
+    hero_cta_playtest: "▶ 無料プレイテスト版 (itch.io)",
     hero_cta_latest: "最新作を見る",
     featured_heading: "最新開発中タイトル",
-    pv_status: "開発中 / プレイテスト準備中",
+    pv_status: "プレイテスト版（v0.5.0）無料公開中",
     pv_label: "1ST TITLE",
     pv_title: "蒼白の誓約 〜ただ一つの願い〜",
     pv_subtitle: "Pale Vow: The One Wish",
     spec_genre_label: "ジャンル",
     pv_genre: "ダークファンタジー・アクションローグライク × ハクスラ",
     spec_platform_label: "プラットフォーム",
-    pv_platform: "PC（Windows / Steam予定）",
+    pv_platform: "PC（Windows / Steam予定・ゲームパッド対応）",
     spec_lang_label: "対応言語",
     pv_languages: "日本語 / English / 한국어（リアルタイム切替対応）",
     spec_release_label: "リリース予定",
-    pv_release: "未定（プレイテスト・体験版を順次展開予定）",
+    pv_release: "未定（Windows 64bit 無料プレイテスト版を itch.io で公開中）",
     pv_desc: "滅びの大聖堂と深淵の迷宮を舞台に、たった一つの願いを胸に挑むクォータービュー・アクションローグライク。爽快なオート攻撃と緊張感のある回避アクション、スキルとサポートルーンの組み合わせ、パッシブ星座盤や装備ハクスラで自分だけのビルドを構築し、強大なボスへと立ち向かいます。",
-    pv_feat_1: "直感的なオート攻撃 × 見切り回避アクション",
-    pv_feat_2: "スキル＆サポートルーン編成による多彩なビルド構築",
-    pv_feat_3: "パッシブ星座盤と厳選が楽しいハクスラ装備システム",
-    pv_feat_4: "ダークゴシックな世界観と全10曲の専用オリジナルBGM",
+    pv_feat_1: "直感的なオート攻撃 × ジャスト回避「見切り」（KB/マウス・ゲームパッド両対応）",
+    pv_feat_2: "全4クラス × 専用＆共通 全56スキル × 32種サポートルーンによるビルド構築",
+    pv_feat_3: "24星座パッシブ盤と厳選・霊珠クラフトが楽しいハクスラ装備システム",
+    pv_feat_4: "高低差と5大ギミックを備えた立体ダンジョン＆全10曲の専用オリジナルBGM",
+    pt_note_title: "無料プレイテスト版（v0.5.0-playtest / Windows 64bit）について",
+    pt_note_body: "全4クラス・全56スキル・32種ルーン・24星座フル開放で、初級『嘆きの地下墓所（B1F〜B5F）』＋中級『腐蝕の審判殿（B1F〜B10F）』の全15階層を遊べます。※ZIPをすべて展開して起動してください（Windows警告時は「詳細情報」→「実行」）。",
     media_heading: "実機トレーラー ＆ BGM試聴",
     media_lead: "『蒼白の誓約 〜ただ一つの願い〜』の実機ゲームプレイ映像とオリジナルサウンドトラック試聴動画をご覧いただけます。",
     trailer_badge: "OFFICIAL GAMEPLAY TRAILER",
@@ -157,7 +160,7 @@ const I18N = {
     back_to_top: "トップへ戻る ↑",
     btn_steam_open: "Steamストアページへ",
     btn_steam_soon: "Steam（準備中）",
-    btn_itch_open: "itch.io プレイテスト版",
+    btn_itch_open: "▶ 無料プレイテスト版を遊ぶ (itch.io)",
     btn_itch_soon: "itch.io テスト版（準備中）",
     btn_discord_open: "公式Discordへ参加",
     btn_discord_soon: "公式Discord（準備中）",
@@ -174,25 +177,28 @@ const I18N = {
     hero_eyebrow: "INDIE GAME STUDIO",
     hero_sub: "GENMU GAMES",
     hero_tagline: "Crafting memorable indie games where atmospheric fantasy meets crisp gameplay.",
+    hero_cta_playtest: "▶ Free Playtest (itch.io)",
     hero_cta_latest: "Explore Latest Title",
     featured_heading: "Featured Title",
-    pv_status: "In Development / Playtest Coming Soon",
+    pv_status: "Free Playtest (v0.5.0) Now Live",
     pv_label: "1ST TITLE",
     pv_title: "Pale Vow: The One Wish",
     pv_subtitle: "蒼白の誓約 〜ただ一つの願い〜",
     spec_genre_label: "Genre",
     pv_genre: "Dark Fantasy Action Roguelike × Hack & Slash",
     spec_platform_label: "Platform",
-    pv_platform: "PC (Windows / Steam Planned)",
+    pv_platform: "PC (Windows / Steam Planned / Full Controller Support)",
     spec_lang_label: "Languages",
     pv_languages: "English / Japanese / Korean (Real-time switching)",
     spec_release_label: "Release",
-    pv_release: "TBA (Playtest & Demo coming sequentially)",
+    pv_release: "TBA (Free Windows 64-bit Playtest now live on itch.io)",
     pv_desc: "A top-down dark fantasy action roguelike set across a fallen cathedral and abyssal labyrinths. Combine fluid auto-attacks and precision dodges with skill & support runes, a passive constellation board, and deep hack-and-slash loot to forge your own build and overcome towering bosses.",
-    pv_feat_1: "Responsive auto-attack combat paired with precision dodge action",
-    pv_feat_2: "Deep buildcraft through Skill & Support Rune combinations",
-    pv_feat_3: "Passive Constellation Board & rewarding hack-and-slash loot",
-    pv_feat_4: "Dark gothic atmosphere with 10 original soundtrack pieces",
+    pv_feat_1: "Responsive auto-attack combat × Just Dodge 'Mikiri' (KB/M & Full Controller)",
+    pv_feat_2: "4 Classes × 56 Class & Shared Skills × 32 Support Runes for deep buildcraft",
+    pv_feat_3: "24-Constellation Passive Board, loot hunting & orb crafting",
+    pv_feat_4: "Multi-elevation dungeons with 5 gimmicks & 10 original soundtrack pieces",
+    pt_note_title: "About the Free Playtest (v0.5.0-playtest / Windows 64-bit)",
+    pt_note_body: "All 4 classes, 56 skills, 32 support runes, and 24 constellations are fully unlocked across 15 floors (Crypt B1F–B5F & Sanctum B1F–B10F). Extract all files from the ZIP before running PaleVow.exe (if Windows SmartScreen appears, click 'More info' → 'Run anyway').",
     media_heading: "Gameplay Trailer & Soundtrack",
     media_lead: "Watch the first official gameplay trailer and listen to original soundtrack previews from Pale Vow: The One Wish.",
     trailer_badge: "OFFICIAL GAMEPLAY TRAILER",
@@ -221,7 +227,7 @@ const I18N = {
     back_to_top: "Back to Top ↑",
     btn_steam_open: "Visit Steam Store",
     btn_steam_soon: "Steam (Coming Soon)",
-    btn_itch_open: "Playtest on itch.io",
+    btn_itch_open: "▶ Play Free Playtest (itch.io)",
     btn_itch_soon: "itch.io Playtest (Coming Soon)",
     btn_discord_open: "Join Official Discord",
     btn_discord_soon: "Official Discord (Coming Soon)",
@@ -238,25 +244,28 @@ const I18N = {
     hero_eyebrow: "INDIE GAME STUDIO",
     hero_sub: "겐무 게임즈",
     hero_tagline: "환상적인 세계관과 묵직한 손맛이 교차하는, 기억에 남는 인디 게임을.",
+    hero_cta_playtest: "▶ 무료 플레이테스트 (itch.io)",
     hero_cta_latest: "최신작 보기",
     featured_heading: "최신 개발 중 타이틀",
-    pv_status: "개발 중 / 플레이테스트 준비 중",
+    pv_status: "무료 플레이테스트(v0.5.0) 공개 중",
     pv_label: "1ST TITLE",
     pv_title: "창백한 서약 ~단 하나의 소원~",
     pv_subtitle: "Pale Vow: The One Wish",
     spec_genre_label: "장르",
     pv_genre: "다크 판타지 액션 로그라이크 × 핵 앤 슬래시",
     spec_platform_label: "플랫폼",
-    pv_platform: "PC (Windows / Steam 예정)",
+    pv_platform: "PC (Windows / Steam 예정 · 게임패드 완전 지원)",
     spec_lang_label: "지원 언어",
     pv_languages: "한국어 / 日本語 / English (실시간 전환 지원)",
     spec_release_label: "출시 예정",
-    pv_release: "미정 (플레이테스트 및 데모 순차 공개 예정)",
+    pv_release: "미정 (itch.io에서 Windows 64bit 무료 플레이테스트 공개 중)",
     pv_desc: "무너진 대성당과 심연의 미궁을 무대로 단 하나의 소원을 품고 도전하는 쿼터뷰 액션 로그라이크. 쾌적한 오토 공격과 긴장감 넘치는 회피 액션, 스킬 및 서포트 룬 조합, 패시브 별자리판과 장비 파밍으로 나만의 빌드를 완성하고 거대한 보스에 맞서 싸우세요.",
-    pv_feat_1: "직관적인 오토 공격 × 정교한 회피 액션",
-    pv_feat_2: "스킬 & 서포트 룬 편성을 통한 다채로운 빌드 구축",
-    pv_feat_3: "패시브 별자리판과 파밍의 재미를 살린 핵 앤 슬래시 장비",
-    pv_feat_4: "다크 고딕 세계관과 총 10곡의 전용 오리지널 BGM",
+    pv_feat_1: "직관적인 오토 공격 × 저스트 회피 '간파' (키보드·마우스 / 게임패드 지원)",
+    pv_feat_2: "4클래스 × 전용·공통 56스킬 × 32 서포트 룬으로 완성하는 다채로운 빌드",
+    pv_feat_3: "24 별자리 패시브판과 파밍·영주 크래프트가 즐거운 핵 앤 슬래시 장비",
+    pv_feat_4: "고저차와 5대 기믹이 어우러진 입체 던전 & 총 10곡의 오리지널 BGM",
+    pt_note_title: "무료 플레이테스트(v0.5.0-playtest / Windows 64bit) 안내",
+    pt_note_body: "전 4클래스·56스킬·32룬·24별자리가 모두 개방되며, 초급 『탄식의 지하묘소(B1F~B5F)』 및 중급 『부식의 심판전(B1F~B10F)』 총 15개 층을 플레이할 수 있습니다. ※ZIP 압축을 모두 해제한 뒤 PaleVow.exe를 실행해 주세요(Windows 경고 시 '추가 정보' → '실행').",
     media_heading: "게임플레이 트레일러 & BGM 감상",
     media_lead: "『창백한 서약 ~단 하나의 소원~』의 실기 게임플레이 영상과 오리지널 사운드트랙 미리듣기를 감상하실 수 있습니다.",
     trailer_badge: "OFFICIAL GAMEPLAY TRAILER",
@@ -285,7 +294,7 @@ const I18N = {
     back_to_top: "맨 위로 ↑",
     btn_steam_open: "Steam 스토어 바로가기",
     btn_steam_soon: "Steam (준비 중)",
-    btn_itch_open: "itch.io 플레이테스트",
+    btn_itch_open: "▶ 무료 플레이테스트 (itch.io)",
     btn_itch_soon: "itch.io 테스트판 (준비 중)",
     btn_discord_open: "공식 Discord 참여",
     btn_discord_soon: "공식 Discord (준비 중)",
@@ -317,37 +326,36 @@ function renderFeaturedButtons(lang) {
 
   const items = [
     {
+      url: SITE_CONFIG.links.itch,
+      labelOpen: t.btn_itch_open,
+      labelSoon: t.btn_itch_soon,
+      styleClass: "btn btn-playtest"
+    },
+    {
       url: SITE_CONFIG.links.trailer,
       labelOpen: t.btn_trailer_open,
       labelSoon: "",
-      primary: true,
+      styleClass: "btn btn-primary",
       internal: true
     },
     {
       url: SITE_CONFIG.links.steam,
       labelOpen: t.btn_steam_open,
       labelSoon: t.btn_steam_soon,
-      primary: false
-    },
-    {
-      url: SITE_CONFIG.links.itch,
-      labelOpen: t.btn_itch_open,
-      labelSoon: t.btn_itch_soon,
-      primary: false
+      styleClass: "btn btn-outline"
     },
     {
       url: SITE_CONFIG.links.discord,
       labelOpen: t.btn_discord_open,
       labelSoon: t.btn_discord_soon,
-      primary: false
+      styleClass: "btn btn-outline"
     }
   ];
 
   container.innerHTML = items.map(item => {
     if (item.url) {
-      const cls = item.primary ? "btn btn-primary" : "btn btn-outline";
       const attrs = item.internal ? "" : ' target="_blank" rel="noopener noreferrer"';
-      return `<a href="${item.url}"${attrs} class="${cls}">${item.labelOpen}</a>`;
+      return `<a href="${item.url}"${attrs} class="${item.styleClass}">${item.labelOpen}</a>`;
     }
     return `<span class="btn btn-disabled" aria-disabled="true">${item.labelSoon}</span>`;
   }).join("");
