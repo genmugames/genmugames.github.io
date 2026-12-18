@@ -16,7 +16,7 @@ const SITE_CONFIG = {
     trailer: "#media",
     // ▼ 開設が完了したらここにURLを入力してください（空欄 "" の間は自動で「準備中」表示になります）
     steam: "",
-    itch: "https://genmugames.itch.io/pale-vow-playtest?secret=2bQYBOzXjqGxrT3NdqRsqpY",
+    itch: "https://genmugames.itch.io/pale-vow-playtest",
     discord: "",
     presskit: ""
   }
@@ -51,6 +51,20 @@ const BGM_TRACKS = [
       ko: "오프닝 (프롤로그) BGM"
     },
     url: "https://youtu.be/qhQiaz6Lz6Q"
+  },
+  {
+    num: "TRACK #03",
+    title: {
+      ja: "夜明けの聖域",
+      en: "The Sanctuary at Dawn",
+      ko: "새벽의 성역 (The Sanctuary at Dawn)"
+    },
+    scene: {
+      ja: "拠点『希望の街』BGM",
+      en: "Town of Hope Theme",
+      ko: "거점 '희망의 마을' BGM"
+    },
+    url: "https://youtu.be/PodabkL-lwk"
   }
 ];
 
